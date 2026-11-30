@@ -3,6 +3,7 @@
 **零依赖、单文件分发、把网络诊断变成 agent 能直接读的命令。**
 
 [![CI](https://github.com/yanxinwu946/netk/actions/workflows/ci.yml/badge.svg)](https://github.com/yanxinwu946/netk/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/netk-cli)](https://pypi.org/project/netk-cli/)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)]()
 [![Dependencies](https://img.shields.io/badge/deps-stdlib%20only-success)]()
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -50,13 +51,16 @@ netk 的做法是**直接说协议**，三个平台给出同样的 JSON。
 ## 快速开始
 
 ```bash
-# 直接跑，不需要安装
+# 从 PyPI 安装（推荐）
+pip install netk-cli
+netk dns github.com A AAAA MX
+
+# 或者直接跑源码，不需要安装
 python netk.py ping 1.1.1.1
 python -m netk doctor
 
-# 想要一条命令
-pip install -e .
-netk dns github.com A AAAA MX
+# 开发模式
+pip install -e ".[dev]"
 
 # 想要一个文件
 python tools/build_single.py && python dist/netk.pyz --version
