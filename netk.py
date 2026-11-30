@@ -5,8 +5,6 @@ The implementation lives in ``src/netk/`` so it can be imported, tested and type
 like a normal package. For the single-file artifact, run::
 
     python tools/build_single.py      # -> dist/netk.pyz
-
-The 0.1.0 single-file implementation is kept in ``legacy/netk-0.1.0.py``.
 """
 
 from __future__ import annotations

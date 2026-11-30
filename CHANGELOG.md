@@ -9,8 +9,9 @@
 - 单文件拆为 `src/netk/` 包：`contract` / `targets` / `dns`（codec、resolver、client）/ `commands` / `render` / `slo` / `cli`。
 - 子命令只返回 payload，`cli.main` 成为唯一输出点；人类视图与 `--json` 共用同一份对象。
 - 新增 `python -m netk`、`python tools/build_single.py`（标准库 zipapp → `dist/netk.pyz`）。
-- 根目录 `netk.py` 降级为启动壳；0.1.0 实现存档于 `legacy/netk-0.1.0.py`。
-- 工具链：pytest（99 项离线测试）、ruff check/format、CI 三平台 × 3.9/3.13。
+- 根目录 `netk.py` 降级为启动壳；0.1.0 实现不再随包分发，源码保留在 git 历史中。
+- 删除与 pytest 套件重复的 0.1.0 unittest 文件、未引用的 `_connect` 辅助函数，以及仅供旧测试使用的 `_qname` / `_read_name` 别名。
+- 工具链：pytest（84 项离线测试）、ruff check/format、CI 三平台 × 3.9/3.13。
 
 ### 新增功能
 

@@ -6,23 +6,20 @@ import json
 import os
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 
 
-def run(
-    args: list[str], use_module: bool = False, use_shim: bool = False
-) -> subprocess.CompletedProcess:
+def run(args: list[str], use_module: bool = False) -> subprocess.CompletedProcess:
     env = dict(os.environ)
     env["PYTHONPATH"] = str(SRC)
     env["PYTHONIOENCODING"] = "utf-8"
     env["NO_COLOR"] = "1"
     if use_module:
         command = [sys.executable, "-m", "netk", *args]
-    elif use_shim:
-        command = [sys.executable, str(ROOT / "netk.py"), *args]
     else:
         command = [sys.executable, str(ROOT / "netk.py"), *args]
     return subprocess.run(
@@ -110,6 +107,10 @@ def test_packaging_single_file():
     assert build.returncode == 0, build.stderr
     artifact = ROOT / "dist" / "netk.pyz"
     assert artifact.exists()
+    with zipfile.ZipFile(artifact) as archive:
+        names = archive.namelist()
+    assert "netk/py.typed" in names
+    assert not [name for name in names if "__pycache__" in name or ".egg-info" in name]
     result = subprocess.run(
         [sys.executable, str(artifact), "--version"], capture_output=True, text=True, timeout=60
     )

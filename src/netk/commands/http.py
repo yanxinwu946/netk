@@ -63,11 +63,6 @@ class _Feed:
         return data
 
 
-def _connect(host: str, port: int, timeout: float) -> tuple[socket.socket, tuple, float]:
-    addrs, _ = resolve(host, port)
-    return connect_addresses(addrs, host, port, timeout)
-
-
 def _read_head(sock: socket.socket, timeout: float) -> tuple[bytes, bytes, float]:
     buffer, ttfb, started = b"", None, time.perf_counter()
     sock.settimeout(timeout)

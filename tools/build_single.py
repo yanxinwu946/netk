@@ -11,6 +11,7 @@ tooling involved::
 from __future__ import annotations
 
 import os
+import pathlib
 import sys
 import zipapp
 
@@ -18,6 +19,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 DIST = os.path.join(ROOT, "dist")
 TARGET = os.path.join(DIST, "netk.pyz")
+
+
+def _package_only(path: pathlib.Path) -> bool:
+    """Keep bytecode caches and build metadata out of the artifact."""
+    if "__pycache__" in path.parts or any(part.endswith(".egg-info") for part in path.parts):
+        return False
+    return path.is_dir() or path.suffix == ".py" or path.name == "py.typed"
 
 
 def main() -> int:
@@ -32,6 +40,7 @@ def main() -> int:
         interpreter="/usr/bin/env python3",
         main="netk.cli:main",
         compressed=True,
+        filter=_package_only,
     )
     size = os.path.getsize(TARGET)
     print(f"built {TARGET} ({size} bytes)")

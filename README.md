@@ -5,7 +5,7 @@
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)]()
 [![Dependencies](https://img.shields.io/badge/deps-stdlib%20only-success)]()
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-99%20passed-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/tests-84%20passed-brightgreen)](tests/)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey)]()
 
 `ping` · `dns` · `tcp` · `tls` · `http` · `doctor` · `schema` · 统一 JSON 契约 · 无配置 · 无状态
@@ -175,7 +175,7 @@ netk schema --json                  # 契约的 JSON Schema，可先校验再信
 ## 工程状态
 
 - 源码按协议拆包，见 [ARCHITECTURE.md](ARCHITECTURE.md)；
-- 99 项离线测试：自建 UDP/TCP DNS、DoT、DoH、HTTP（含 chunked/gzip）、自签 TLS 服务，不依赖外网；
+- 84 项离线测试：自建 UDP/TCP DNS、DoT、DoH、HTTP（含 chunked/gzip）、自签 TLS 服务，不依赖外网；
 - 无配置文件、无缓存、无历史、无持久状态；唯一的临时文件是解码自签证书用的 PEM，`finally` 里删除；
 - 只做主动探测，不修改远端、不写远端；
 - `ruff check` / `ruff format --check` / `pytest` 进 CI，三平台 × Python 3.9 / 3.13。

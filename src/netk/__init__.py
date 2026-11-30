@@ -33,10 +33,6 @@ from .dns.codec import Q_TYPES, build_query, decode_rdata, encode_qname, parse_r
 from .dns.resolver import resolver_config, system_resolvers
 from .targets import parse_host_port, resolve, tcp_connect
 
-# Legacy aliases kept for 0.1.0 callers and for the test suite's historical names.
-_qname = encode_qname
-_read_name = read_name
-
 __version__ = VERSION
 
 __all__ = [
@@ -71,6 +67,4 @@ __all__ = [
     "tcp_ping",
     "summarize",
     "main",
-    "_qname",
-    "_read_name",
 ]

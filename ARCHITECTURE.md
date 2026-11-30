@@ -29,8 +29,7 @@ src/netk/
     schema.py              契约的 JSON Schema
 tests/
   conftest.py              离线服务器：DNS(UDP/TCP)、DoT、DoH、HTTP、TLS
-  test_contract.py         ......
-legacy/netk-0.1.0.py        重构前的单文件实现，仅作存档
+  test_contract.py 等      按契约 / 协议 / 命令分文件的 pytest 套件
 tools/build_single.py       zipapp 打包成 dist/netk.pyz
 ```
 
@@ -132,4 +131,4 @@ argv ──► cli.build_parser ──► args
 - `python netk.py <cmd>` 仍然可用（根目录启动壳）；
 - `pyproject.toml` 的入口点从 `netk:main` 变为 `netk.cli:main`，`pip install` 后命令名不变；
 - 旧的 `netk.dns_query(...)`、`probe_http(...)`、`probe_tls(...)`、`summarize(...)` 位置参数签名保持不变，`netk/__init__.py` 里继续导出；
-- `_qname` / `_read_name` 作为历史别名保留。
+- 0.1.0 的单文件实现不再随仓库分发，完整源码留在 git 历史（`chore: import netk 0.2.0 baseline` 之前的提交）中，需要对照时用 `git show` 取。
