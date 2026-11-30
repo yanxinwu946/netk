@@ -2,6 +2,7 @@
 
 **零依赖、单文件分发、把网络诊断变成 agent 能直接读的命令。**
 
+[![CI](https://github.com/yanxinwu946/netk/actions/workflows/ci.yml/badge.svg)](https://github.com/yanxinwu946/netk/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue)]()
 [![Dependencies](https://img.shields.io/badge/deps-stdlib%20only-success)]()
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)

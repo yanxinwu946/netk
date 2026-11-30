@@ -35,6 +35,12 @@ dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "build>=1.2", "twine>=5"]
 [project.scripts]
 netk = "netk.cli:main"
 
+[project.urls]
+Homepage = "https://github.com/yanxinwu946/netk"
+Repository = "https://github.com/yanxinwu946/netk"
+Issues = "https://github.com/yanxinwu946/netk/issues"
+Changelog = "https://github.com/yanxinwu946/netk/blob/main/CHANGELOG.md"
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 
