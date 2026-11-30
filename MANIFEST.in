@@ -1,0 +1,6 @@
+include LICENSE
+include ARCHITECTURE.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include tools/build_single.py
+recursive-include tests *.py
