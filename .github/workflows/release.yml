@@ -73,6 +73,10 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          password: ${{ secrets.PYPI_API_TOKEN }}
+        # Trusted publishing (OIDC) can replace this secret once the pending
+        # publisher is configured on PyPI; then drop the password line.
 
   github-release:
     name: Attach artifacts to GitHub Release
